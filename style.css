@@ -1,0 +1,160 @@
+/* --- RESET --- */
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+
+body{
+  margin: 0;
+  background: #fff;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #000;
+}
+
+/* labels només per al codi */
+.code-label{ display:none; }
+
+/* colors del croquis */
+:root{
+  --blue:   #1f4ed8;
+  --pink:   #ff3ea8;
+  --cyan:   #00a9ff;
+  --green:  #00a651;
+  --orange: #ff9800;
+  --purple: #7e57c2;
+  --red:    #ff4b2b;
+  --maroon: #7b1b1b;
+
+  --frame: 3px;
+  --gap: 18px;
+  --pad: 18px;
+}
+
+/* MAIN */
+.main-total{
+  min-height: 100vh;
+  padding: var(--gap);
+  border: var(--frame) solid var(--maroon);
+}
+
+/* layout horitzontal */
+.layout{
+  height: calc(100vh - (var(--gap) * 2));
+  display: flex;
+  gap: var(--gap);
+}
+
+/* =========================
+   Columnes estretes (NO canviar composició)
+========================= */
+.section-col{
+  flex: 0 0 110px;
+  padding: 14px 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  background: transparent;
+  border: var(--frame) solid currentColor;
+}
+
+.col-bottom{
+  display: grid;
+  place-items: center;
+  padding-bottom: 6px;
+}
+
+.col-card{
+  width: 72%;
+  min-height: 170px;
+  border: var(--frame) solid currentColor;
+  display: grid;
+  place-items: center;
+  padding: 10px;
+  background: transparent;
+}
+
+/* text vertical visible (negre) */
+.vertical-text{
+  margin: 0;
+  color: #000;
+  font-size: 16px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  text-align: center;
+}
+
+/* colors per secció (estretes) */
+.about{ color: var(--blue); }
+.formacio{ color: var(--pink); }
+.experiencia{ color: var(--cyan); }
+.conocimientos{ color: var(--green); }
+.idiomas{ color: var(--purple); }
+.contacto{ color: var(--red); }
+
+/* =========================
+   Columna gran RECONOCIMIENTOS (taronja)
+========================= */
+.reconocimientos-big{
+  flex: 1 1 auto;
+  border: var(--frame) solid var(--orange);
+  padding: var(--pad);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  background: transparent;
+}
+
+/* header */
+.reco-header{
+  border: var(--frame) solid var(--orange);
+  padding: 14px;
+  text-align: center;
+  background: transparent;
+}
+
+.reco-header h2{
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+/* text box */
+.reco-txt{
+  border: var(--frame) solid var(--orange);
+  padding: 18px;
+  background: transparent;
+}
+
+.reco-text p{
+  margin: 0 0 8px 0;
+  line-height: 1.35;
+  font-size: 16px;
+}
+
+/* photo box */
+.reco-photo{
+  border: var(--frame) solid var(--orange);
+  padding: 18px;
+  background: transparent;
+  flex: 1 1 auto;
+  display: grid;
+  place-items: center;
+}
+
+.reco-photo img{
+   width: 100%;
+  height: 100%;
+  max-height: 320px;
+  object-fit: cover;
+  display: block;
+  border: 1px solid #000;
+}
+
+/* responsive */
+@media (max-width: 1100px){
+  .section-col{ flex-basis: 90px; }
+  .vertical-text{ font-size: 14px; }
+  .reco-header h2{ font-size: 18px; }
+}
